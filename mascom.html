@@ -1,0 +1,356 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bazarix</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #eef4ff;
+    color: #222;
+}
+
+header {
+    background-color: #1769d2;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+}
+
+header h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+/* USUARIO */
+.usuario {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    z-index: 10;
+}
+
+.usuario button {
+    background: white;
+    color: #1769d2;
+    border: none;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.menu {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 42px;
+    background: white;
+    width: 160px;
+    box-shadow: 0 3px 10px #555;
+    text-align: left;
+}
+
+.menu a {
+    display: block;
+    padding: 12px;
+    color: #1769d2;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: #eaf4ff;
+}
+
+.usuario:hover .menu,
+.usuario:focus-within .menu {
+    display: block;
+}
+
+/* BUSCADOR */
+.buscador {
+    margin-top: 20px;
+}
+
+.buscador input {
+    width: 80%;
+    max-width: 450px;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+.buscador button {
+    padding: 13px 18px;
+    background: white;
+    color: #1769d2;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+h2 {
+    text-align: center;
+    color: #1769d2;
+}
+
+/* CATEGORÍAS */
+.categorias {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.categoria {
+    text-align: center;
+    width: 150px;
+}
+
+.categoria img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+}
+
+.categoria a {
+    color: #1769d2;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.categoria a:hover {
+    color: #0b4da8;
+}
+
+/* FOOTER */
+footer {
+    background-color: #1769d2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media (max-width: 600px) {
+    .usuario {
+        position: relative;
+        top: auto;
+        right: auto;
+        display: flex;
+        justify-content: center;
+        margin: 12px 0;
+    }
+
+    header h1 {
+        font-size: 35px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>BAZARIX</h1>
+
+    <!-- MENÚ DE USUARIO -->
+    <div class="usuario">
+
+        <button id="nombreUsuario">
+            Hola, Usuario ⌄
+        </button>
+
+        <div class="menu">
+            <a href="guarda.html">Mi cuenta</a>
+            <a href="guarda.html">Mis datos</a>
+            <a href="#" onclick="cerrarSesion(event)">Cerrar sesión</a>
+        </div>
+
+    </div>
+
+    <p>Todo lo que necesitas al mejor precio</p>
+
+    <div class="buscador">
+        <input
+            type="text"
+            id="busqueda"
+            placeholder="Buscar productos..."
+            onkeydown="if(event.key === 'Enter') buscar()">
+
+        <button onclick="buscar()">Buscar</button>
+    </div>
+
+</header>
+
+<br>
+
+<h2>NUESTRAS CATEGORÍAS</h2>
+
+<div class="categorias">
+
+    <div class="categoria">
+        <a href="ELECTRONICA.HTML">
+            <img src="ELECTRONICA.JPG">
+            <br><br>
+            ELECTRÓNICA
+        </a>
+    </div>
+
+    <div class="categoria">
+        <a href="ROPA.HTML">
+            <img src="ROPA.JPG">
+            <br><br>
+            ROPA
+        </a>
+    </div>
+
+    <div class="categoria">
+        <a href="HOGAR.HTML">
+            <img src="HOGAR.JPG">
+            <br><br>
+            HOGAR
+        </a>
+    </div>
+
+    <div class="categoria">
+        <a href="ACCESORIOS.HTML">
+            <img src="ACCESORIOS.JPG">
+            <br><br>
+            ACCESORIOS
+        </a>
+    </div>
+
+    <div class="categoria">
+        <a href="JUGUETES.HTML">
+            <img src="JUGUETES.JPG">
+            <br><br>
+            MASCOTAS
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <p>Bienvenido a Bazarix</p>
+    <p>© 2026 Bazarix -
+        <a href="DERECHOS.HTML" style="color:white;">
+            Todos los derechos reservados
+        </a>
+    </p>
+</footer>
+
+<script>
+
+// MOSTRAR NOMBRE DEL USUARIO
+let nombre = sessionStorage.getItem("nombreUsuario");
+
+if (nombre) {
+    document.getElementById("nombreUsuario").textContent =
+        "Hola, " + nombre + " ⌄";
+}
+
+// CERRAR SESIÓN
+function cerrarSesion(event) {
+    event.preventDefault();
+
+    sessionStorage.removeItem("nombreUsuario");
+
+    window.location.href = "registro.html";
+}
+
+// BUSCADOR
+function buscar() {
+
+    let texto = document.getElementById("busqueda")
+        .value.toLowerCase()
+        .trim();
+
+    let destino = "";
+
+    if (
+        texto.includes("blusa") ||
+        texto.includes("ropa") ||
+        texto.includes("camisa") ||
+        texto.includes("pantalon") ||
+        texto.includes("pantalón") ||
+        texto.includes("vestido") ||
+        texto.includes("zapatos")
+    ) {
+        destino = "ROPA.HTML";
+    }
+
+    else if (
+        texto.includes("celular") ||
+        texto.includes("telefono") ||
+        texto.includes("teléfono") ||
+        texto.includes("computadora") ||
+        texto.includes("audifonos") ||
+        texto.includes("audífonos") ||
+        texto.includes("tablet")
+    ) {
+        destino = "ELECTRONICA.HTML";
+    }
+
+    else if (
+        texto.includes("sillon") ||
+        texto.includes("sillón") ||
+        texto.includes("mesa") ||
+        texto.includes("silla") ||
+        texto.includes("cama") ||
+        texto.includes("casa")
+    ) {
+        destino = "HOGAR.HTML";
+    }
+
+    else if (
+        texto.includes("reloj") ||
+        texto.includes("collar") ||
+        texto.includes("pulsera") ||
+        texto.includes("anillo") ||
+        texto.includes("bolsa")
+    ) {
+        destino = "ACCESORIOS.HTML";
+    }
+
+    else if (
+        texto.includes("muneca") ||
+        texto.includes("muñeca") ||
+        texto.includes("juguete") ||
+        texto.includes("peluche") ||
+        texto.includes("pelota") ||
+        texto.includes("carrito")
+    ) {
+        destino = "JUGUETES.HTML";
+    }
+
+    if (destino !== "") {
+        window.location.href = destino;
+    }
+
+    else if (texto === "") {
+        alert("Escribe algo para buscar.");
+    }
+
+    else {
+        alert("No encontramos esa categoría. Intenta con otro producto.");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
+

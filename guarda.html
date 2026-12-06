@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BAZARIX - Mi cuenta</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf4ff;
+    color: #333;
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.contenido {
+    background-color: white;
+    width: 90%;
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 25px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #b5d7f5;
+}
+
+h1, h2 {
+    color: #0875d1;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+}
+
+.dato {
+    background-color: #eaf4ff;
+    padding: 12px;
+    margin: 12px 0;
+    border-left: 4px solid #0875d1;
+    border-radius: 5px;
+    overflow-wrap: anywhere;
+}
+
+.dato strong {
+    color: #0875d1;
+}
+
+button {
+    display: block;
+    background-color: #0875d1;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 20px auto 0;
+}
+
+button:hover {
+    background-color: #0055a8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenido">
+
+<h1>BAZARIX</h1>
+
+<h2>Mi cuenta</h2>
+
+<p>¡Bienvenido! Tu cuenta ha sido creada exitosamente.</p>
+
+<h3 style="color:#0875d1;">Información personal</h3>
+
+<div class="dato">
+<strong>Nombre completo:</strong>
+<span id="nombre"></span>
+</div>
+
+<div class="dato">
+<strong>Correo electrónico:</strong>
+<span id="correo"></span>
+</div>
+
+<div class="dato">
+<strong>Teléfono:</strong>
+<span id="telefono"></span>
+</div>
+
+<h3 style="color:#0875d1;">Dirección</h3>
+
+<div class="dato">
+<strong>Calle y número:</strong>
+<span id="calle"></span>
+</div>
+
+<div class="dato">
+<strong>Colonia:</strong>
+<span id="colonia"></span>
+</div>
+
+<div class="dato">
+<strong>Ciudad:</strong>
+<span id="ciudad"></span>
+</div>
+
+<div class="dato">
+<strong>Código postal:</strong>
+<span id="codigo"></span>
+</div>
+
+<button onclick="window.location.href='mascom.html'">
+Ir a BAZARIX
+</button>
+
+</div>
+
+<script>
+
+// RECUPERAR INFORMACIÓN GUARDADA
+
+const usuario = JSON.parse(
+    localStorage.getItem("usuarioBAZARIX")
+);
+
+if (usuario) {
+
+    document.getElementById("nombre").textContent = usuario.nombre;
+    document.getElementById("correo").textContent = usuario.correo;
+    document.getElementById("telefono").textContent = usuario.telefono;
+    document.getElementById("calle").textContent = usuario.calle;
+    document.getElementById("colonia").textContent = usuario.colonia;
+    document.getElementById("ciudad").textContent = usuario.ciudad;
+    document.getElementById("codigo").textContent = usuario.codigo;
+
+} else {
+
+    document.querySelector(".contenido").innerHTML = `
+        <h1>BAZARIX</h1>
+        <h2>No hay una cuenta registrada</h2>
+        <p>Primero debes crear tu cuenta.</p>
+        <button onclick="window.location.href='registro.html'">
+            Crear cuenta
+        </button>
+    `;
+
+}
+
+</script>
+
+</body>
+</html>
+

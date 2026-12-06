@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compras Bazarix</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef4ff;
+    color: #222;
+}
+
+header {
+    background: #1769d2;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 40px;
+    margin: 0;
+}
+
+.contenedor {
+    background: white;
+    max-width: 550px;
+    width: 85%;
+    margin: 35px auto;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 12px #0002;
+}
+
+h2 {
+    color: #1769d2;
+}
+
+h3 {
+    color: #1769d2;
+}
+
+.producto {
+    background: #eef4ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.precio {
+    color: #20a344;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+input {
+    padding: 12px;
+    width: 85%;
+    border: 2px solid #1769d2;
+    border-radius: 8px;
+    font-size: 16px;
+    margin: 7px 0 15px;
+    box-sizing: border-box;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-left: 7%;
+    font-weight: bold;
+    color: #333;
+}
+
+.seccion {
+    background: #f4f7ff;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+button {
+    background: #20a344;
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #137b30;
+}
+
+.exito {
+    display: none;
+    background: #d9f9e2;
+    color: #137b30;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+}
+
+.regresar {
+    display: inline-block;
+    margin: 20px;
+    padding: 12px 20px;
+    background: #1769d2;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    background: #1769d2;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.aviso {
+    font-size: 13px;
+    color: #666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BAZARIX</h1>
+<p>Todo lo que necesitas al mejor precio</p>
+</header>
+
+<a href="mascom.html" class="regresar">← REGRESAR</a>
+
+<div class="contenedor">
+
+<h2>REALIZAR COMPRA</h2>
+
+<!-- INFORMACIÓN DEL PRODUCTO -->
+
+<div class="producto">
+
+<h3 id="nombre">Producto</h3>
+
+<p id="descripcion"></p>
+
+<p>PRECIO:</p>
+
+<div class="precio" id="precio"></div>
+
+</div>
+
+<!-- CANTIDAD -->
+
+<div class="seccion">
+
+<h3>DETALLES DE COMPRA</h3>
+
+<label>CANTIDAD:</label>
+
+<input type="number" id="cantidad"
+value="1" min="1" max="99"
+oninput="calcular()" required>
+
+<h2>TOTAL: <span id="total"></span></h2>
+
+</div>
+
+<!-- DATOS PERSONALES -->
+
+<form id="formulario" onsubmit="comprar(event)">
+
+<div class="seccion">
+
+<h3>DATOS PERSONALES</h3>
+
+<label>Nombre:</label>
+<input type="text" id="nombreCliente"
+placeholder="Escribe tu nombre"
+required minlength="2">
+
+<label>Apellidos:</label>
+<input type="text" id="apellidos"
+placeholder="Escribe tus apellidos"
+required>
+
+<label>Correo electrónico:</label>
+<input type="email" id="correo"
+placeholder="ejemplo@gmail.com"
+required>
+
+<label>Teléfono:</label>
+<input type="tel" id="telefono"
+placeholder="10 dígitos"
+pattern="[0-9]{10}"
+maxlength="10"
+required>
+
+</div>
+
+<!-- DIRECCIÓN -->
+
+<div class="seccion">
+
+<h3>DIRECCIÓN DE ENTREGA</h3>
+
+<label>Calle:</label>
+<input type="text" id="calle"
+placeholder="Nombre de la calle"
+required>
+
+<label>Número:</label>
+<input type="text" id="numero"
+placeholder="Número exterior"
+required>
+
+<label>Colonia:</label>
+<input type="text" id="colonia"
+placeholder="Nombre de la colonia"
+required>
+
+<label>Ciudad:</label>
+<input type="text" id="ciudad"
+placeholder="Nombre de tu ciudad"
+required>
+
+<label>Código postal:</label>
+<input type="text" id="codigoPostal"
+placeholder="5 dígitos"
+pattern="[0-9]{5}"
+maxlength="5"
+required>
+
+</div>
+
+<!-- DATOS DE TARJETA -->
+
+<div class="seccion">
+
+<h3>DATOS DE PAGO</h3>
+
+<p class="aviso">
+Pago simulado para fines escolares.
+Utiliza únicamente datos de tarjeta ficticios.
+</p>
+
+<label>Nombre del titular:</label>
+<input type="text" id="titular"
+placeholder="Nombre del titular"
+required>
+
+<label>Número de tarjeta de prueba:</label>
+<input type="text" id="tarjeta"
+placeholder="16 dígitos ficticios"
+inputmode="numeric"
+pattern="[0-9]{16}"
+maxlength="16"
+required>
+
+<label>Fecha de vencimiento:</label>
+<input type="month" id="vencimiento"
+required>
+
+</div>
+
+<button type="submit" id="boton">
+CONFIRMAR COMPRA
+</button>
+
+</form>
+
+<!-- MENSAJE DE ÉXITO -->
+
+<div class="exito" id="exito">
+
+<h2>¡TU COMPRA FUE UN ÉXITO! 🎉</h2>
+
+<p>GRACIAS POR COMPRAR EN BAZARIX</p>
+
+<p id="resumen"></p>
+
+</div>
+
+</div>
+
+<footer>
+
+<p>Bienvenido a Bazarix</p>
+<p>© 2026 Bazarix</p>
+
+</footer>
+
+<script>
+
+// TODOS LOS PRODUCTOS DE BAZARIX
+
+const productos = {
+
+"Aspiradora": [850, "Aspiradora práctica para limpiar tu hogar."],
+"Freidora": [750, "Freidora para preparar deliciosos alimentos."],
+"Microondas": [1800, "Microondas para calentar tus alimentos."],
+"Tostadora": [450, "Tostadora para preparar desayunos."],
+"Plancha": [500, "Plancha para quitar arrugas de tu ropa."],
+"Lavadora": [4500, "Lavadora para el cuidado de tu ropa."],
+"Abanico": [650, "Abanico para refrescar tu hogar."],
+"Licuadora": [550, "Licuadora para preparar bebidas."],
+"Tetera": [400, "Tetera para calentar agua."],
+"Calentadora": [900, "Calentadora práctica para tu hogar."],
+"Dispensador": [700, "Dispensador para servir agua."],
+"Cafetera": [800, "Cafetera para preparar café."],
+
+"Blusa": [250, "Blusa cómoda y moderna."],
+"Camiseta Roja": [180, "Camiseta roja para uso diario."],
+"Camiseta": [160, "Camiseta casual."],
+"Ropa": [200, "Prenda de vestir."],
+"Pantalon": [350, "Pantalón moderno y cómodo."],
+"Sudadera": [400, "Sudadera para días frescos."],
+"Vestido": [450, "Vestido para diferentes ocasiones."],
+"Chamarra": [650, "Chamarra para protegerte del frío."],
+
+"Cajonera 1": [1200, "Cajonera para guardar tus pertenencias."],
+"Cajonera 2": [1300, "Mueble organizador."],
+"Cajonera 3": [1400, "Cajonera para tu habitación."],
+"Cajonera 4": [1500, "Mueble para organizar ropa."],
+"Cajonera 5": [1600, "Cajonera resistente."],
+"Cajonera 6": [1200, "Mueble para organizar objetos."],
+"Cajonera 7": [1350, "Cajonera práctica."],
+"Cajonera 8": [1450, "Mueble organizador."],
+"Cajonera 9": [1550, "Cajonera funcional."],
+"Cajonera 10": [1650, "Mueble para tu habitación."],
+"Cama sin colchon": [2500, "Base de cama sin colchón."],
+"Cama": [3500, "Cama para descansar."],
+"Dos camas": [6000, "Juego de dos camas."],
+"Cama con cajones": [4200, "Cama con espacio de almacenamiento."],
+"Silla": [650, "Silla para el hogar."],
+
+"Torito con cuello": [250, "Artículo decorativo de torito."],
+"Regalo": [200, "Artículo ideal para regalar."],
+"Perrito": [180, "Artículo con diseño de perrito."],
+"Dino": [220, "Artículo con diseño de dinosaurio."],
+"Hueso": [100, "Artículo con diseño de hueso."],
+"Ardilla": [180, "Artículo decorativo de ardilla."],
+"Madera": [300, "Artículo con diseño de madera."],
+"Cama con rojo y negro": [2500, "Cama con diseño rojo y negro."],
+"Cama negra": [2600, "Cama de color negro."],
+"Cama gris con blanco": [2700, "Cama gris y blanca."],
+"Cama azul": [2500, "Cama de color azul."],
+"Cama de madera": [3000, "Cama con diseño de madera."],
+"Cama de esponja": [1800, "Cama con material de esponja."],
+
+"Pesa de 32": [350, "Pesa para ejercicios."],
+"Pesa de 40": [450, "Pesa para entrenamiento."],
+"Pesa de 48": [550, "Pesa para entrenamiento físico."],
+"Colchoneta": [300, "Colchoneta para ejercicios."],
+"Balon": [250, "Balón deportivo."],
+"Guantes": [180, "Guantes deportivos."],
+"Rueda": [350, "Accesorio para ejercicios."],
+"Cuerdas": [150, "Cuerdas para entrenamiento."],
+"Cuerda F": [180, "Cuerda para ejercicio."],
+"Pelotota": [200, "Pelota para actividades recreativas."],
+"Cuerdon": [220, "Cuerda resistente."],
+"Caminadora": [5500, "Caminadora para hacer ejercicio."],
+"Maquina": [3500, "Máquina de entrenamiento."],
+"Gomas": [120, "Gomas para entrenamiento."],
+"Pelota de basquet": [300, "Pelota para básquetbol."]
+
+};
+
+// RECIBIR PRODUCTO
+
+const parametros = new URLSearchParams(window.location.search);
+
+const nombre = parametros.get("producto") || "";
+
+const producto = productos[nombre];
+
+// MOSTRAR PRODUCTO
+
+if(producto) {
+
+document.getElementById("nombre").textContent = nombre;
+
+document.getElementById("descripcion").textContent = producto[1];
+
+document.getElementById("precio").textContent =
+"$" + producto[0].toLocaleString("es-MX") + ".00";
+
+calcular();
+
+} else {
+
+document.getElementById("nombre").textContent =
+"PRODUCTO NO ENCONTRADO";
+
+document.getElementById("descripcion").textContent =
+"Regresa a la tienda y selecciona nuevamente tu producto.";
+
+document.getElementById("boton").disabled = true;
+
+}
+
+// CALCULAR TOTAL
+
+function calcular() {
+
+if(!producto) return;
+
+let cantidad = Number(document.getElementById("cantidad").value);
+
+if(!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 99) {
+
+document.getElementById("total").textContent =
+"Cantidad inválida";
+
+return;
+
+}
+
+let total = producto[0] * cantidad;
+
+document.getElementById("total").textContent =
+"$" + total.toLocaleString("es-MX") + ".00";
+
+}
+
+// CONFIRMAR COMPRA
+
+function comprar(event) {
+
+event.preventDefault();
+
+if(!producto) return;
+
+let cantidad = Number(document.getElementById("cantidad").value);
+
+if(!Number.isInteger(cantidad) || cantidad < 1 || cantidad > 99) {
+
+alert("Selecciona una cantidad válida.");
+
+return;
+
+}
+
+const vencimiento = document.getElementById("vencimiento").value;
+
+if(vencimiento < new Date().toISOString().slice(0, 7)) {
+
+alert("La fecha de vencimiento no es válida.");
+
+return;
+
+}
+
+// CALCULAR TOTAL
+
+let total = producto[0] * cantidad;
+
+// MOSTRAR CONFIRMACIÓN
+
+document.getElementById("resumen").textContent =
+"Cliente: " +
+document.getElementById("nombreCliente").value +
+" " +
+document.getElementById("apellidos").value +
+" | Producto: " + nombre +
+" | Cantidad: " + cantidad +
+" | Total: $" + total.toLocaleString("es-MX") + ".00";
+
+// MOSTRAR MENSAJE DE ÉXITO
+
+document.getElementById("exito").style.display = "block";
+
+// OCULTAR FORMULARIO
+
+document.getElementById("formulario").style.display = "none";
+
+document.getElementById("cantidad").disabled = true;
+
+}
+
+</script>
+
+</body>
+</html>
