@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAZARIX - Crear cuenta</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #eaf4ff;
+    color: #333;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.contenido {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #b5d7f5;
+}
+
+h1, h2 {
+    color: #0875d1;
+    text-align: center;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 23px;
+}
+
+p {
+    text-align: center;
+}
+
+input {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 15px;
+    border: 1px solid #0875d1;
+    border-radius: 6px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+    color: #1769d2;
+}
+
+button {
+    background-color: #0875d1;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #0055a8;
+}
+
+#mensaje {
+    font-weight: bold;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenido">
+
+<h1>BAZARIX</h1>
+
+<h2>Crear una cuenta</h2>
+
+<p>Completa tus datos para entrar a BAZARIX.</p>
+
+<form id="formulario" novalidate>
+
+<label>Nombre completo:</label>
+<input type="text" id="nombre"
+required minlength="3">
+
+<label>Correo electrónico:</label>
+<input type="email" id="correo"
+required>
+
+<label>Teléfono:</label>
+<input type="tel" id="telefono"
+pattern="[0-9]{10}"
+maxlength="10"
+placeholder="10 dígitos"
+required>
+
+<label>Calle y número:</label>
+<input type="text" id="calle"
+required>
+
+<label>Colonia:</label>
+<input type="text" id="colonia"
+required>
+
+<label>Ciudad:</label>
+<input type="text" id="ciudad"
+required>
+
+<label>Código postal:</label>
+<input type="text" id="codigo"
+pattern="[0-9]{5}"
+maxlength="5"
+placeholder="5 dígitos"
+required>
+
+<label>Contraseña:</label>
+<input type="password" id="password"
+minlength="8"
+required>
+
+<label>Confirmar contraseña:</label>
+<input type="password" id="confirmar"
+required>
+
+<br>
+
+<button type="submit">
+CREAR CUENTA
+</button>
+
+</form>
+
+<p id="mensaje"></p>
+
+</div>
+
+<script>
+
+const formulario = document.getElementById("formulario");
+
+formulario.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const mensaje = document.getElementById("mensaje");
+
+    if (!formulario.checkValidity()) {
+
+        mensaje.style.color = "red";
+        mensaje.textContent =
+        "Revisa todos los campos e intenta nuevamente.";
+
+        formulario.reportValidity();
+        return;
+    }
+
+    const password =
+    document.getElementById("password").value;
+
+    const confirmar =
+    document.getElementById("confirmar").value;
+
+    if (password !== confirmar) {
+
+        mensaje.style.color = "red";
+        mensaje.textContent =
+        "Las contraseñas no coinciden.";
+
+        return;
+    }
+
+    // GUARDAR INFORMACIÓN DEL USUARIO
+
+    const usuario = {
+
+        nombre: document.getElementById("nombre").value,
+        correo: document.getElementById("correo").value,
+        telefono: document.getElementById("telefono").value,
+        calle: document.getElementById("calle").value,
+        colonia: document.getElementById("colonia").value,
+        ciudad: document.getElementById("ciudad").value,
+        codigo: document.getElementById("codigo").value
+
+    };
+
+    // GUARDAR DATOS EN EL NAVEGADOR
+
+    localStorage.setItem(
+        "usuarioBAZARIX",
+        JSON.stringify(usuario)
+    );
+
+    // GUARDAR NOMBRE PARA EL SALUDO
+
+    sessionStorage.setItem(
+        "nombreUsuario",
+        usuario.nombre
+    );
+
+    // ENTRAR A LA TIENDA
+
+    mensaje.style.color = "green";
+    mensaje.textContent =
+    "¡Cuenta creada! Bienvenido a BAZARIX.";
+
+    setTimeout(function() {
+        window.location.href = "mascom.html";
+    }, 1000);
+
+});
+
+</script>
+
+</body>
+</html>
